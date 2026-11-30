@@ -6,8 +6,13 @@ import 'package:firebase_core/firebase_core.dart';
 import 'app_colors.dart';
 import 'random_cat_fact.dart';
 import 'send_post_screen.dart';
+import 'firebase_options.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const MyApp());
 }
 
@@ -61,6 +66,35 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 
+  Future<UserCredential?> githubSignIn() async{
+    try{
+      final githubProvider = GithubAuthProvider();
+
+      final userCredential = await FirebaseAuth.instance.signInWithProvider(githubProvider);
+
+      var user = userCredential.user;
+      log('User: ${user?.displayName}');
+      log('Email: ${user?.email}');
+
+      return userCredential;
+    }
+    on FirebaseAuthException catch(e){
+      showSnack("Github sign in failed, ${e}");
+      return null;
+    }
+  }
+
+  String showUsername(){
+    final User? user = FirebaseAuth.instance.currentUser;
+    if(user != null){
+      final String? username = user.displayName;
+      return username!;
+    }
+    else{
+      return 'Anonymous';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -69,8 +103,18 @@ class _MyHomePageState extends State<MyHomePage> {
         title: Text(widget.title),
         actions: [
           TextButton.icon(
-            onPressed: (){},
-            label: Text('username'),
+            onPressed: () async{
+              if(FirebaseAuth.instance.currentUser != null){
+                await FirebaseAuth.instance.signOut();
+              }
+              else{
+                await githubSignIn();
+              }
+              if (mounted) {
+                setState(() {});
+              }
+            },
+            label: Text(showUsername()),
             icon: const FaIcon(FontAwesomeIcons.githubAlt),
           )
         ],
@@ -101,7 +145,7 @@ class _MyHomePageState extends State<MyHomePage> {
                         context,
                         MaterialPageRoute(builder: (context) => SendPostScreen(
                           selectedFood: _selectedFood!,
-                          username: 'Gost',
+                          username: showUsername(),
                         ))
                     );
                   }
