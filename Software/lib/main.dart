@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'app_colors.dart';
 import 'random_cat_fact.dart';
+import 'send_post_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,7 +14,6 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -95,6 +95,15 @@ class _MyHomePageState extends State<MyHomePage> {
                   if (_selectedFood == null) {
                     showSnack('Molim odaberite hranu');
                     return;
+                  }
+                  else{
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => SendPostScreen(
+                          selectedFood: _selectedFood!,
+                          username: 'Gost',
+                        ))
+                    );
                   }
                 },
                 child: const Icon(Icons.arrow_forward)),
