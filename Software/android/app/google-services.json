@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "4309795152",
+    "project_id": "rampu-sem",
+    "storage_bucket": "rampu-sem.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:4309795152:android:d6cdc2d1c080d6385b6c55",
+        "android_client_info": {
+          "package_name": "com.example.proba_flutter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3qkCccvjXQq50d-wRTT7sjkq3NU7rHj8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:4309795152:android:4b071cc64ceffe555b6c55",
+        "android_client_info": {
+          "package_name": "foi.hr.rampu.demo.rampu_sem"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3qkCccvjXQq50d-wRTT7sjkq3NU7rHj8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
