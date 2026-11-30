@@ -47,6 +47,19 @@ class _MyHomePageState extends State<MyHomePage> {
     }).toList();
   }
 
+  void showSnack(String message){
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        behavior: SnackBarBehavior.floating,
+        duration: Duration(seconds: 3),
+        width: 150,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        backgroundColor: AppColors.darkGreen,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -77,7 +90,12 @@ class _MyHomePageState extends State<MyHomePage> {
               },
             ),
             FilledButton(
-                onPressed: (){},
+                onPressed: (){
+                  if (_selectedFood == null) {
+                    showSnack('Molim odaberite hranu');
+                    return;
+                  }
+                },
                 child: const Icon(Icons.arrow_forward)),
           ],
         ),
