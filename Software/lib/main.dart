@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'app_colors.dart';
+import 'random_cat_fact.dart';
 
 void main() {
   runApp(const MyApp());
@@ -101,7 +102,22 @@ class _MyHomePageState extends State<MyHomePage> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: (){},
+        onPressed: () async{
+          final cat_fact = await catFact();
+          if(context.mounted){
+            showDialog(
+                context: context,
+                builder: (context) => AlertDialog(
+                    content: Text(cat_fact),
+                    actions: [
+                      TextButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          child: const Text('Ok')
+                      )
+                    ]
+                ));
+          }
+        },
         tooltip: 'Nasumična činjenica',
         child: const FaIcon(FontAwesomeIcons.cat),
       ),
